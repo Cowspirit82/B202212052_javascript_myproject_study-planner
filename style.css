@@ -1,0 +1,403 @@
+/* ===== 1. 기본 초기화 및 전역 스타일 ===== */
+* {
+  box-sizing: border-box; /* 테두리(border)와 안쪽 여백(padding)을 요소 너비·높이에 포함 */
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background-color: #f8f9fb;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; /* OS별 기본 산세리프 폰트 fallback 순서 지정 */
+}
+
+h2 { /* 박스별 부제목 속성 */
+  margin-top: 4px;
+  margin-bottom: 12px;
+  font-size: 24px;
+  background-color: rgb(240, 255, 253);
+  display: block;
+  width: fit-content; /*박스 너비를 안쪽 콘텐츠(글자) 길이에 딱 맞게 줄이거나 늘려줌*/
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   [2. 제목 및 카드/그리드 레이아웃 영역] 페이지·섹션 타이틀과 콘텐츠 박스·다단 배치
+   ========================================================================== */
+
+
+/* 대시보드 전체 영역 컨테이너 스타일 (민트색 테마) */
+.dashboard-wrapper {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px; /* 대시보드 영역 안쪽 여백 */
+  background-color: #e6f7f2; /* 산뜻하고 은은한 파스텔 민트 배경색 */
+  border: 1px solid #b7e4d7; /* 민트 톤에 어울리는 부드러운 테두리 */
+  border-radius: 14px; /* 둥근 모서리 처리 */
+}
+
+/* [클래스: .page-title] 대시보드 최상단 제목을 가로 전체 배경 박스로 표시 */
+.page-title {
+  display: block; /* 글자 너비가 아니라 가로 한 줄 전체를 배경 영역으로 사용 */
+  width: 100%;
+  margin: 0 0 20px;
+  padding: 12px 16px; /* 위아래·좌우 여백으로 영역 높이 조절 */
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  background-color: #d5f3ea; /* 채우고 싶은 민트색 배경 */
+  border-radius: 10px;
+}
+
+/* [클래스: .section-title] 카드 내부 섹션 소제목 스타일 */
+.section-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* [클래스: .card] 각 기능·시각화 블록을 감싸는 흰색 카드 컨테이너 */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* [클래스: .grid-2] 2열 반응형 그리드 레이아웃 */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 1:1 비율 유지 및 가로 넘침 방지 */
+  gap: 20px;
+}
+
+/* [클래스: .grid-3] 3열 그리드 레이아웃 */
+.grid-3 {
+  display: grid; /* 2차원 격자 레이아웃 사용 */
+  grid-template-columns: repeat(3, 1fr); /* 1fr 비율의 열 3개를 동일 너비로 생성 */
+  gap: 20px; /* 행·열 사이 간격 */
+}
+
+/* ===== 3. 공통 폼 컨트롤 및 버튼 ===== */
+.input-control {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.input-control:focus { /* 입력창에 포커스(클릭/탭)가 갔을 때 적용 */
+  outline: none; /* 기본 브라우저 외곽선 제거 */
+  border-color: #64748b;
+}
+
+.btn-secondary {
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer; /* 마우스를 올렸을 때 손가락 모양 커서 표시 */
+  white-space: nowrap; /* 버튼 글자가 줄바꿈되지 않고 한 줄로 유지 */
+}
+
+.btn-secondary:hover { /* 버튼 위에 마우스를 올렸을 때 적용 */
+  background-color: #e5e7eb;
+}
+
+/* ===== 4. 상단 상태 배너 ===== */
+.status-controls {
+  display: flex; /* 가로(기본) 플렉스 박스 배치 */
+  flex-wrap: wrap; /* 공간이 부족하면 다음 줄로 자동 줄바꿈 */
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.status-banner {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid #3b82f6;
+  background-color: #eef3fb;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 상태별 색상 변경 */
+.status-banner.is-loading {
+  background-color: #eff6ff;
+  border-left-color: #2563eb;
+  color: #1e3a8a;
+}
+
+.status-banner.is-done {
+  background-color: #ecfdf5;
+  border-left-color: #10b981;
+  color: #065f46;
+}
+
+.status-banner.is-empty {
+  background-color: #fefce8;
+  border-left-color: #eab308;
+  color: #713f12;
+}
+
+.status-banner.is-input-error {
+  background-color: #fff7ed;
+  border-left-color: #f97316;
+  color: #9a3412;
+}
+
+.status-banner.is-error {
+  background-color: #fef2f2;
+  border-left-color: #ef4444;
+  color: #991b1b;
+}
+
+/* ===== 5. 학습 목표 영역 ===== */
+.goal-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 학습 목표 목록 영역 스크롤 처리 */
+#goalList {
+  max-height: 200px;       /* 원하는 최대 높이 (필요에 따라 조절 가능) */
+  overflow-y: auto;        /* 내용이 넘칠 경우 세로 스크롤 생성 */
+  padding-right: 4px;      /* 스크롤바 공간 확보 */
+}
+
+.goal-list {
+  list-style: none; /* 기본 글머리 기호(점·번호) 제거 */
+  margin: 0;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.goal-item {
+  display: flex;
+  justify-content: space-between; /* 양쪽 끝으로 요소 정렬 */
+  align-items: center; /* 세로축 기준 가운데 정렬 */
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  background-color: #f8fafc;
+  transition: opacity 0.2s ease;
+}
+
+.goal-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.btn-toggle-goal {
+  width: 24px;
+  height: 24px;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #10b981;
+}
+
+.goal-item.is-completed .goal-text{
+  text-decoration: line-through;
+}
+
+/* 
+   달성한 목표 : 흐릿하게 처리 + 취소선 
+.goal-item.is-completed {
+  opacity: 0.45;
+}
+*/
+
+
+/* 삭제 버튼 왼쪽의 빈 체크박스 버튼 */
+.goal-check-btn {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 1.5px solid #64748b;
+  border-radius: 4px;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.goal-item.is-completed .goal-check-btn {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.goal-text {
+  word-break: break-word;
+}
+
+.goal-delete-btn {
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ===== 6. 학습 시간 계산 (3행 구조) ===== */
+.calc-row {
+  margin-bottom: 12px;
+}
+
+.calc-row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field-label {
+  display: block; /* label을 블록 요소로 바꿔 아래 입력창과 줄 분리 */
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.calc-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.total-time-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  text-align: left;
+}
+
+/* ===== 7. 학습 데이터 검색 및 필터링 ===== */
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 120px; /* 검색창은 남은 공간 차지, 과목 선택창은 120px 고정 */
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.study-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.study-item {
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #1f2937;
+  background-color: #ffffff;
+}
+
+.empty-item {
+  padding: 12px;
+  border: 1px dashed #cbd5e1; /* 점선 테두리 */
+  border-radius: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* ===== 8. 주간 학습 진도 차트 영역 ===== */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.chart-title {
+  margin: 0;
+}
+
+.week-lookup-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.week-label {
+  font-size: 13px;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.date-control {
+  width: auto; /* .input-control의 width: 100%를 덮어쓰고 내용 크기에 맞춤 */
+  min-width: 145px; /* 날짜 입력창이 너무 좁아지지 않도록 최소 너비 보장 */
+}
+
+.week-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.chart-canvas-wrap {
+  position: relative; /* 내부 차트(canvas)가 이 영역을 기준으로 크기 조절하도록 설정 */
+  height: 240px;
+  width: 100%;
+  max-width: 100%; /* 새로운 css속성 사용*/
+}                 /*  카드를 벗어나지 않도록 최대 너비를 제한해야함*/
+
+/* ===== 9. 추가 상호작용 패널 ===== */
+.extra-panel-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column; /* 자식 요소들을 세로 방향으로 쌓음 */
+  align-items: flex-start; /* 가로축 기준 왼쪽 정렬 */
+  gap: 12px;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* ===== 10. 반응형 미디어 쿼리 ===== */
+@media (max-width: 1024px) { /* 화면 너비가 1024px 이하일 때 적용 */
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr; /* 다열 그리드를 1열 세로 배치로 전환 */
+  }
+}
